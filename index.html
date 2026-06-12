@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcours e-learning — Rapport Power BI VYP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#24226a; --moyen:#323c8e; --clair:#d4def2; --orange:#f55b41; --blanc:#ffffff;
+  --violet:#9c7dcc; --jaune:#fdc400; --teal:#47bfd9; --vert:#91c461;
+  --ink:#1f1e4a; --muted:#5d618a; --line:#e4e8f6; --bg:#f5f6fc; --card:#ffffff;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Poppins',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px;}
+
+header.top{background:var(--nuit);color:var(--blanc);}
+header.top .inner{max-width:1080px;margin:0 auto;padding:26px 20px 24px;}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--clair);font-weight:500;margin:0 0 8px;}
+header.top h1{font-size:26px;font-weight:600;margin:0;line-height:1.25;}
+header.top p{margin:8px 0 0;color:#c8cdf0;font-size:14px;font-weight:300;max-width:640px;}
+.accent-rule{height:4px;background:var(--orange);}
+
+.hint{font-size:13.5px;color:var(--muted);margin:22px 0 18px;display:flex;align-items:center;gap:8px;}
+.hint .pip{width:8px;height:8px;border-radius:50%;background:var(--orange);}
+
+.layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;}
+
+.nav{display:flex;flex-direction:column;gap:7px;}
+.grp{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--moyen);text-transform:none;margin:14px 0 4px 2px;}
+.grp small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;letter-spacing:0;}
+
+.item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  font-family:inherit;color:var(--ink);transition:border-color .15s,transform .15s,background .15s;
+}
+.item:hover{border-color:var(--moyen);transform:translateX(2px);}
+.item:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+.item[aria-current="true"]{border-color:var(--orange);background:#fff7f5;}
+
+.mark{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:var(--blanc);background:var(--moyen);
+}
+.item.branch .mark{background:var(--orange);}
+.item.opt .mark{background:transparent;color:var(--moyen);border:2px dashed var(--moyen);}
+.it-body{min-width:0;}
+.it-label{display:block;font-size:14px;font-weight:500;line-height:1.25;}
+.it-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+.vtag{
+  margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:600;color:#9a2f1c;
+  background:#fde3dd;border-radius:6px;padding:2px 7px;letter-spacing:.02em;
+}
+
+.legend{margin-top:18px;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--muted);}
+.legend span{display:flex;align-items:center;gap:8px;}
+.lg-num{width:18px;height:18px;border-radius:50%;background:var(--moyen);}
+.lg-let{width:18px;height:18px;border-radius:50%;background:var(--orange);}
+.lg-dash{width:18px;height:18px;border-radius:50%;border:2px dashed var(--moyen);}
+.lg-vid{font-size:10.5px;font-weight:600;color:#9a2f1c;background:#fde3dd;border-radius:6px;padding:2px 7px;}
+
+.detail{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  border-top:4px solid var(--orange);padding:26px 28px;min-height:340px;
+}
+@media (prefers-reduced-motion:no-preference){
+  .detail.swap{animation:fade .28s ease;}
+}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.d-head{display:flex;align-items:center;gap:14px;margin:0 0 4px;}
+.d-mark{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:var(--blanc);background:var(--moyen);flex:0 0 auto;}
+.d-mark.branch{background:var(--orange);}
+.d-mark.opt{background:transparent;color:var(--moyen);border:2px dashed var(--moyen);}
+.d-title{font-size:21px;font-weight:600;margin:0;line-height:1.2;}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px;}
+.badge{font-size:12px;font-weight:500;padding:3px 11px;border-radius:7px;}
+.b-step{background:var(--clair);color:var(--nuit);}
+.b-branch{background:#fde3dd;color:#9a2f1c;}
+.b-opt{background:#fff3cd;color:#7a5b00;}
+.b-vid{background:#fde3dd;color:#9a2f1c;}
+
+.sit{font-size:15px;font-weight:500;color:var(--nuit);margin:0 0 16px;padding:12px 16px;
+  background:var(--bg);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;}
+.obj{font-size:14.5px;color:var(--muted);margin:0 0 16px;}
+.obj b{color:var(--ink);font-weight:600;}
+ul.pts{margin:0;padding-left:20px;}
+ul.pts li{font-size:14.5px;margin-bottom:9px;line-height:1.55;}
+.note{margin-top:18px;font-size:13.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:11px 15px;line-height:1.55;}
+.note b{color:var(--nuit);font-weight:600;}
+
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center;}
+
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;}
+  header.top h1{font-size:22px;}
+  .detail{padding:22px 20px;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <p class="eyebrow">Digital Learning &amp; HR Innovation · Servier</p>
+    <h1>Parcours e-learning — Rapport Power BI VYP</h1>
+    <p>Carte de cadrage du module : lire et exploiter le rapport selon son profil. Cliquez un bloc pour afficher son détail.</p>
+  </div>
+</header>
+<div class="accent-rule"></div>
+
+<div class="wrap">
+  <p class="hint"><span class="pip"></span>Support d'atelier — cliquez les blocs à gauche pour parcourir le détail de chaque écran.</p>
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="Étapes du parcours"></nav>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </div>
+  <footer>Servier · Digital Learning — support interne de conception. Parcours pédagogique, non contractuel.</footer>
+</div>
+
+<script>
+const DATA=[
+{m:"1",label:`Accroche / immersion`,sub:`30 s · mise en situation`,obj:`<b>Embarquer par l'émotion</b>, pas par l'outil.`,
+ pts:[`Mise en situation de 30 s : un chiffre projeté en comité, un « c'est à jour ? », un blanc.`,`Accroche universelle : parle aux 4 populations.`,`Promesse : « toujours le bon chiffre, au bon moment ».`],
+ note:`<b>Piège :</b> ne pas démarrer par « voici Power BI » — on perd les non-initiés dès la 1re slide.`},
+{m:"2",label:`Intro VYP — les bases`,sub:`le strict nécessaire`,obj:`Donner juste ce qu'il faut pour <b>comprendre le rapport</b>, sans former à VYP.`,
+ pts:[`VYP = quoi + pourquoi ça compte (la donnée projet/portefeuille qui nourrit les décisions).`,`La maille : projet / portefeuille, et qui saisit.`,`Cadrage explicite : « ce module ne forme pas à VYP, un module dédié arrivera ».`],
+ note:`Surtout utile à la <b>Famille A</b> (non-utilisateurs). Les utilisateurs VYP peuvent l'alléger.`},
+{m:"3",label:`Chaîne de la donnée`,sub:`saisie → Power BI · fraîcheur`,obj:`Installer la <b>confiance</b> : ce que je vois = saisi en amont + à jour à telle date.`,
+ pts:[`Saisie VYP → traitement → restitution Power BI.`,`Insister sur la fraîcheur : ce n'est PAS du temps réel.`,`Dénominateur commun aux 4 populations → en faire un moment marquant.`],
+ note:`Un petit visuel animé de la chaîne marche mieux qu'une slide statique.`},
+{m:"4",label:`Auto-positionnement`,sub:`profil + niveau Power BI`,obj:`<b>Aiguiller chacun vers SON contenu</b>, en 2 questions.`,
+ pts:[`Axe profil : Senior/mgmt · Contributor · Project mgr · Portfolio mgr.`,`Axe niveau : « déjà utilisé un rapport Power BI ? » → vers le socle ou non.`,`Réduit le temps de formation et l'effet « ça ne me parle pas ».`]},
+{m:"5",label:`Socle gestes Power BI`,sub:`optionnel · novices`,opt:true,video:true,obj:`Rendre les novices <b>autonomes sur les gestes</b>, sans cours Power BI.`,
+ pts:[`Message d'ouverture : « explorer ne modifie jamais la donnée, tu ne casses rien ».`,`Gestes : filtrer + reset · drill-down · tooltip · export · revenir en arrière.`,`Bloc autonome → réutilisable sur tous tes futurs rapports.`],
+ note:`<b>Vidéo :</b> 1 screencast court par geste (15–30 s), sur données neutres.`},
+{m:"6",label:`Carte des onglets`,sub:`repère central · qui voit quoi`,obj:`Donner <b>LA vue d'ensemble</b> : quels onglets, qui regarde quoi.`,
+ pts:[`Point d'ancrage du module : les gens se perdent dans les onglets, pas les concepts.`,`Démarrer par le visuel d'orientation, pas par du texte.`,`Depuis cet écran, chacun part vers sa branche.`]},
+{m:"A",branch:true,video:true,label:`Senior / middle mgmt`,sub:`gouvernance`,sit:`« J'ai un comité demain. »`,
+ pts:[`Objectif : trouver vite le chiffre fiable à projeter / animer la gouvernance.`,`Peu de temps → l'essentiel pour décider, pas un tuto exhaustif.`,`Insister sur fiabilité + fraîcheur : citer un chiffre sans se planter.`],
+ note:`<b>Vidéo :</b> démo courte sur SON onglet, scénarisée « préparer un comité ».`},
+{m:"B",branch:true,video:true,label:`Initiative contributor`,sub:`réconcilier`,sit:`« Mon chiffre diffère de mon fichier. »`,
+ pts:[`Objectif : réconcilier / comprendre l'écart, descendre dans le détail.`,`Comprendre la maille (projet/portefeuille) et le refresh.`,`Filtrer, drill-down, exporter pour retraiter.`],
+ note:`<b>Vidéo :</b> démo sur le drill-down et la lecture du détail.`},
+{m:"C",branch:true,video:true,label:`Project manager`,sub:`valeur +`,sit:`« Je le saisis déjà dans VYP, pourquoi un 2e outil ? »`,
+ pts:[`Objectif : montrer la valeur ajoutée (consolidation, restitution propre).`,`Comprendre le lien saisie → restitution et le délai.`,`Savoir quoi corriger côté VYP quand un chiffre cloche.`],
+ note:`<b>Vidéo :</b> démo « ce que le rapport montre que VYP ne montre pas ».`},
+{m:"D",branch:true,video:true,label:`Portfolio manager`,sub:`arbitrer`,sit:`« Je prépare un point avec un owner. »`,
+ pts:[`Objectif : vue portefeuille consolidée, comparer, arbitrer.`,`Repérer vite les projets en risque ou en retard de saisie.`,`Appui concret pour challenger les owners sur la complétude.`],
+ note:`<b>Vidéo :</b> démo sur l'onglet portefeuille et la comparaison.`},
+{m:"7",label:`Boucle qualité`,sub:`écart = corriger côté VYP`,obj:`Installer un <b>réflexe de diagnostic</b> et désamorcer les tickets support.`,
+ pts:[`Ordre du moins cher au plus cher : 1) fraîcheur — 2) filtres actifs — 3) périmètre/maille — 4) saisie VYP — 5) vrai bug (rare).`,`Famille A : identifier + router vers le bon contact. Famille B : vérifier sa propre saisie d'abord.`,`Ton : « voici comment vérifier en 30 s » — responsabiliser sans culpabiliser.`],
+ note:`Format idéal : un mini <b>arbre de décision cliquable</b>.`},
+{m:"8",label:`Clôture + teaser VYP`,sub:`ressources · prochain module`,obj:`<b>Clore proprement</b> et ouvrir la suite.`,
+ pts:[`Récap express des points clés.`,`Ressources : lien du rapport, contact support.`,`Teaser du futur module VYP (l'outil en tant que tel).`]}
+];
+
+const nav=document.getElementById('nav');
+const det=document.getElementById('detail');
+let groupDone=false;
+
+DATA.forEach((d,i)=>{
+  if(d.branch&&!groupDone){
+    const g=document.createElement('div');
+    g.className='grp';
+    g.innerHTML='Branches par profil<small>au choix selon le profil de l\'apprenant</small>';
+    nav.appendChild(g);
+    groupDone=true;
+  }
+  const btn=document.createElement('button');
+  btn.className='item'+(d.branch?' branch':'')+(d.opt?' opt':'');
+  btn.setAttribute('aria-current','false');
+  btn.dataset.idx=i;
+  btn.innerHTML=
+    '<span class="mark">'+d.m+'</span>'+
+    '<span class="it-body"><span class="it-label">'+d.label+'</span><span class="it-sub">'+d.sub+'</span></span>'+
+    (d.video?'<span class="vtag">vidéo</span>':'');
+  btn.addEventListener('click',()=>select(i));
+  nav.appendChild(btn);
+});
+
+const lg=document.createElement('div');
+lg.className='legend';
+lg.innerHTML=
+  '<span><span class="lg-num"></span>étape du parcours commun</span>'+
+  '<span><span class="lg-let"></span>branche par profil</span>'+
+  '<span><span class="lg-dash"></span>étape optionnelle</span>'+
+  '<span><span class="lg-vid">vidéo</span>point de captation vidéo</span>';
+nav.appendChild(lg);
+
+function select(i){
+  const d=DATA[i];
+  let h='<div class="d-head"><span class="d-mark'+(d.branch?' branch':'')+(d.opt?' opt':'')+'">'+d.m+'</span>'+
+        '<h2 class="d-title">'+d.label+'</h2></div>';
+  let badges='';
+  badges+= d.branch?'<span class="badge b-branch">branche profil</span>':'<span class="badge b-step">étape commune</span>';
+  if(d.opt)badges+='<span class="badge b-opt">optionnel</span>';
+  if(d.video)badges+='<span class="badge b-vid">captation vidéo</span>';
+  h+='<div class="badges">'+badges+'</div>';
+  if(d.sit)h+='<p class="sit">'+d.sit+'</p>';
+  if(d.obj)h+='<p class="obj">'+d.obj+'</p>';
+  h+='<ul class="pts">'+d.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul>';
+  if(d.note)h+='<div class="note">'+d.note+'</div>';
+  det.classList.remove('swap');void det.offsetWidth;
+  det.innerHTML=h;det.classList.add('swap');
+  nav.querySelectorAll('.item').forEach(b=>b.setAttribute('aria-current', b.dataset.idx==i?'true':'false'));
+}
+select(0);
+</script>
+</body>
+</html>
